@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.config import settings
 from app.database import engine
+from app.api.v1.router import api_router
 
 
 logger = logging.getLogger(__name__)
@@ -21,6 +22,7 @@ app = FastAPI(
     )
 )
 
+app.include_router(api_router)
 
 @app.get("/")
 def home():
