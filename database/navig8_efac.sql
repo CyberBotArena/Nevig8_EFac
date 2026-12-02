@@ -1,0 +1,8 @@
+CREATE USER navig8_user
+WITH PASSWORD 'user123';
+
+GRANT CONNECT ON DATABASE navig8_efac
+TO navig8_user;
+
+GRANT USAGE, CREATE ON SCHEMA public
+TO navig8_user;
