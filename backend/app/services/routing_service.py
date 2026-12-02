@@ -17,6 +17,8 @@ from app.repositories.discovery_repository import (
 from app.services.graph_service import GraphService
 from app.services.direction_service import DirectionService
 
+from app.schemas.arrival import ArrivalRequest
+
 from app.schemas.route import (
     RouteRequest,
     RouteResponse,
@@ -47,9 +49,9 @@ class RoutingService:
 
         self.graph_service = GraphService(db)
 
-    def _resolve_destination(
+    def resolve_destination(
         self,
-        request: RouteRequest
+        request: RouteRequest | ArrivalRequest
     ):
 
         if request.destination_type == "facility":
@@ -190,7 +192,7 @@ class RoutingService:
         # 2. Identify destination
 
         facility, destination_name = (
-            self._resolve_destination(request)
+            self.resolve_destination(request)
         )
 
         # 3. Build the indoor navigation graph
